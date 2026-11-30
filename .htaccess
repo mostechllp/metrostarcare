@@ -283,6 +283,9 @@
 	RewriteRule ^child-specialist-sharjah\.html$ /child-specialist-sharjah [R=301,L]
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^cosmetologist-in-rolla\.html$ /cosmetologist-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^dental-clinic-in-sharjah\.html$ /dental-clinic-in-sharjah [R=301,L]
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
@@ -332,6 +335,30 @@
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^skin-clinic-in-sharjah\.html$ /skin-clinic-in-sharjah [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^best-pediatrician-in-rolla\.html$ /best-pediatrician-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^dermatologist-in-rolla\.html$ /dermatologist-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^gynecology-consultation-in-rolla\.html$ /gynecology-consultation-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^gynecology-specialist-in-rolla\.html$ /gynecology-specialist-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^pediatric-clinic-in-rolla\.html$ /pediatric-clinic-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^pediatric-consultation-in-rolla\.html$ /pediatric-consultation-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^pediatric-doctor-in-rolla\.html$ /pediatric-doctor-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^pediatric-specialist-in-rolla\.html$ /pediatric-specialist-in-rolla [R=301,L]
 
 
 	# 301 Redirects for HTML Extension Pages (Arabic)
@@ -564,6 +591,17 @@
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^arabic/blogs/(.+)\.html$ /arabic/blogs/$1 [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^doctors/(.+)\.html$ /doctors/$1 [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^arabic/doctors/(.+)\.html$ /arabic/doctors/$1 [R=301,L]
+
+	# 301 Redirects for legacy /metrostarcare/ subfolder URLs
+	RewriteRule ^metrostarcare/?$ / [R=301,L]
+	RewriteRule ^metrostarcare/index\.html$ / [R=301,L]
+	RewriteRule ^metrostarcare/(.+)\.html$ /$1 [R=301,L]
 
 	# Internal Rewrite for Clean URLs (e.g., /about silently loads /about.html)
 	RewriteCond %{REQUEST_FILENAME} !-d
