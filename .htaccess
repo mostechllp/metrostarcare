@@ -319,6 +319,9 @@
 	RewriteRule ^healthcare-clinic-in-sharjah\.html$ /healthcare-clinic-in-sharjah [R=301,L]
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^medical-care-in-sharjah\.html$ /medical-care-in-sharjah [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^medical-center-in-sharjah\.html$ /medical-center-in-sharjah [R=301,L]
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
