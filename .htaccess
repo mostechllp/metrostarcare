@@ -15,10 +15,73 @@
 
 <IfModule mod_headers.c>
 	Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+	
+	# 1-year (31,536,000 seconds) Cache-Control for static assets (eliminates "Use efficient cache lifetimes" audit warning)
+	<FilesMatch "\.(css|js|webp|png|jpg|jpeg|gif|svg|ico|woff2|woff|ttf|otf|eot)$">
+		Header set Cache-Control "max-age=31536000, public, immutable"
+	</FilesMatch>
+	
+	# Cache videos for 30 days
 	<FilesMatch "\.(mp4|webm)$">
 		Header set Accept-Ranges bytes
 		Header set Cache-Control "max-age=2592000, public"
 	</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+	# Compress HTML, CSS, JavaScript, Text, XML and fonts
+	AddOutputFilterByType DEFLATE application/javascript
+	AddOutputFilterByType DEFLATE application/rss+xml
+	AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
+	AddOutputFilterByType DEFLATE application/x-font
+	AddOutputFilterByType DEFLATE application/x-font-opentype
+	AddOutputFilterByType DEFLATE application/x-font-otf
+	AddOutputFilterByType DEFLATE application/x-font-truetype
+	AddOutputFilterByType DEFLATE application/x-font-ttf
+	AddOutputFilterByType DEFLATE application/x-javascript
+	AddOutputFilterByType DEFLATE application/xhtml+xml
+	AddOutputFilterByType DEFLATE application/xml
+	AddOutputFilterByType DEFLATE font/opentype
+	AddOutputFilterByType DEFLATE font/otf
+	AddOutputFilterByType DEFLATE font/ttf
+	AddOutputFilterByType DEFLATE font/woff
+	AddOutputFilterByType DEFLATE font/woff2
+	AddOutputFilterByType DEFLATE image/svg+xml
+	AddOutputFilterByType DEFLATE image/x-icon
+	AddOutputFilterByType DEFLATE text/css
+	AddOutputFilterByType DEFLATE text/html
+	AddOutputFilterByType DEFLATE text/javascript
+	AddOutputFilterByType DEFLATE text/plain
+	AddOutputFilterByType DEFLATE text/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresDefault "access plus 1 month"
+	
+	# CSS, JavaScript
+	ExpiresByType text/css "access plus 1 year"
+	ExpiresByType text/javascript "access plus 1 year"
+	ExpiresByType application/javascript "access plus 1 year"
+	ExpiresByType application/x-javascript "access plus 1 year"
+	
+	# Images & Media
+	ExpiresByType image/webp "access plus 1 year"
+	ExpiresByType image/png "access plus 1 year"
+	ExpiresByType image/jpeg "access plus 1 year"
+	ExpiresByType image/jpg "access plus 1 year"
+	ExpiresByType image/gif "access plus 1 year"
+	ExpiresByType image/svg+xml "access plus 1 year"
+	ExpiresByType image/x-icon "access plus 1 year"
+	ExpiresByType video/mp4 "access plus 1 month"
+	ExpiresByType video/webm "access plus 1 month"
+	
+	# Fonts
+	ExpiresByType font/woff2 "access plus 1 year"
+	ExpiresByType font/woff "access plus 1 year"
+	ExpiresByType font/ttf "access plus 1 year"
+	ExpiresByType font/otf "access plus 1 year"
+	ExpiresByType application/x-font-woff "access plus 1 year"
 </IfModule>
 
 ### AutoSSL-Satellite Don't Edit Below This Line ###
@@ -59,6 +122,9 @@
 
 	RewriteCond %{QUERY_STRING} ^id=vipul$
 	RewriteRule ^doctor-profile\.html$ /doctors/dermatologist/dr-vipul? [R=301,L]
+
+	RewriteCond %{QUERY_STRING} ^id=vartika$
+	RewriteRule ^doctor-profile\.html$ /doctors/dermatologist/dr-vartika-ratan? [R=301,L]
 
 	RewriteCond %{QUERY_STRING} ^id=fatema$
 	RewriteRule ^doctor-profile\.html$ /doctors/dentist/dr-fatema? [R=301,L]
@@ -103,6 +169,9 @@
 
 	RewriteCond %{QUERY_STRING} ^id=vipul$
 	RewriteRule ^arabic/doctor-profile\.html$ /arabic/doctors/dermatologist/dr-vipul? [R=301,L]
+
+	RewriteCond %{QUERY_STRING} ^id=vartika$
+	RewriteRule ^arabic/doctor-profile\.html$ /arabic/doctors/dermatologist/dr-vartika-ratan? [R=301,L]
 
 	RewriteCond %{QUERY_STRING} ^id=fatema$
 	RewriteRule ^arabic/doctor-profile\.html$ /arabic/doctors/dentist/dr-fatema? [R=301,L]
@@ -214,6 +283,9 @@
 	RewriteRule ^child-specialist-sharjah\.html$ /child-specialist-sharjah [R=301,L]
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^cosmetologist-in-rolla\.html$ /cosmetologist-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^dental-clinic-in-sharjah\.html$ /dental-clinic-in-sharjah [R=301,L]
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
@@ -229,7 +301,25 @@
 	RewriteRule ^gynecologist-in-sharjah\.html$ /gynecologist-in-sharjah [R=301,L]
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^gynecologist-in-rolla\.html$ /gynecologist-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^gynecologist-in-muwaileh\.html$ /gynecologist-in-muwaileh [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^gynecologist-in-al-majaz\.html$ /gynecologist-in-al-majaz [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^gynecologist-in-al-khan\.html$ /gynecologist-in-al-khan [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^gynecologist-in-al-sharq\.html$ /gynecologist-in-al-sharq [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^healthcare-clinic-in-sharjah\.html$ /healthcare-clinic-in-sharjah [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^medical-care-in-sharjah\.html$ /medical-care-in-sharjah [R=301,L]
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^medical-center-in-sharjah\.html$ /medical-center-in-sharjah [R=301,L]
@@ -248,6 +338,30 @@
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^skin-clinic-in-sharjah\.html$ /skin-clinic-in-sharjah [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^best-pediatrician-in-rolla\.html$ /best-pediatrician-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^dermatologist-in-rolla\.html$ /dermatologist-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^gynecology-consultation-in-rolla\.html$ /gynecology-consultation-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^gynecology-specialist-in-rolla\.html$ /gynecology-specialist-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^pediatric-clinic-in-rolla\.html$ /pediatric-clinic-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^pediatric-consultation-in-rolla\.html$ /pediatric-consultation-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^pediatric-doctor-in-rolla\.html$ /pediatric-doctor-in-rolla [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^pediatric-specialist-in-rolla\.html$ /pediatric-specialist-in-rolla [R=301,L]
 
 
 	# 301 Redirects for HTML Extension Pages (Arabic)
@@ -433,6 +547,8 @@
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^doctors/dermatologist/dr-vipul/?$ /doctors/dermatologist/dr-vipul-paul-thomas [R=301,L]
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^doctors/dermatologist/dr-vartika/?$ /doctors/dermatologist/dr-vartika-ratan [R=301,L]
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^doctors/dentist/dr-fatema/?$ /doctors/dentist/dr-fatema-tuj-jahura [R=301,L]
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^doctors/practitioner/dr-salih/?$ /doctors/practitioner/dr-muhammed-salih [R=301,L]
@@ -459,6 +575,8 @@
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^arabic/doctors/dermatologist/dr-vipul/?$ /arabic/doctors/dermatologist/dr-vipul-paul-thomas [R=301,L]
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^arabic/doctors/dermatologist/dr-vartika/?$ /arabic/doctors/dermatologist/dr-vartika-ratan [R=301,L]
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^arabic/doctors/dentist/dr-fatema/?$ /arabic/doctors/dentist/dr-fatema-tuj-jahura [R=301,L]
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^arabic/doctors/practitioner/dr-salih/?$ /arabic/doctors/practitioner/dr-muhammed-salih [R=301,L]
@@ -476,6 +594,17 @@
 
 	RewriteCond %{ENV:REDIRECT_STATUS} ^$
 	RewriteRule ^arabic/blogs/(.+)\.html$ /arabic/blogs/$1 [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^doctors/(.+)\.html$ /doctors/$1 [R=301,L]
+
+	RewriteCond %{ENV:REDIRECT_STATUS} ^$
+	RewriteRule ^arabic/doctors/(.+)\.html$ /arabic/doctors/$1 [R=301,L]
+
+	# 301 Redirects for legacy /metrostarcare/ subfolder URLs
+	RewriteRule ^metrostarcare/?$ / [R=301,L]
+	RewriteRule ^metrostarcare/index\.html$ / [R=301,L]
+	RewriteRule ^metrostarcare/(.+)\.html$ /$1 [R=301,L]
 
 	# Internal Rewrite for Clean URLs (e.g., /about silently loads /about.html)
 	RewriteCond %{REQUEST_FILENAME} !-d
