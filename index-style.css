@@ -1062,7 +1062,6 @@
 }
 .hero-video-title .highlight {
   color: #db2c66;
-  font-style: italic;
 }
 .hero-video-desc {
   font-size: 18px;
@@ -1270,7 +1269,6 @@
 }
 .hero-video-title .highlight {
   color: #db2c66;
-  font-style: italic;
 }
 .hero-video-desc {
   font-size: clamp(1rem, 1.3vw, 1.15rem);
@@ -1887,6 +1885,7 @@ body.popup-open {
 }
 .hero-video-wrapper.banner-active .hero-video-desc{
   color:#2a1520;            /* dark body text */
+  font-size: 19px
 }
 .hero-video-wrapper.banner-active .hero-eyebrow{
   color:#1a0a12;
@@ -1906,14 +1905,10 @@ body.popup-open {
   color:#fff;
 }
 
-/* Hide the eyebrow pill while the banner is active */
-.hero-video-wrapper.banner-active .hero-eyebrow{
-  display:none;
-}
 
 /* Push the hero text block DOWN so it clears the banner's top-left logo */
 .hero-video-wrapper.banner-active .hero-video-content{
-  padding-top: 180px;          /* was 100px — clears the logo */
+  padding-top: 140px;          /* was 100px — clears the logo */
 }
 
 /* Mobile: portrait banner only, then video */
@@ -1955,4 +1950,18 @@ body.popup-open {
 @media (max-width: 768px){
   .newyear-banner .banner-img-desktop{ display:none; }
   .newyear-banner .banner-img-mobile{ display:block; }
+}
+
+/* Desktop: zoom out banner and keep it below the header */
+@media (min-width: 769px){
+  .newyear-banner{
+    padding-top: 76px;          /* header height */
+  }
+
+  .newyear-banner .banner-img-desktop{
+    width: 92%;                 /* lower = more zoomed out */
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;        /* whole image, no cropping */
+  }
 }
