@@ -276,34 +276,72 @@ body.rtl .nav-lang-switch{order:2}
   <main>
 
 
-    <!-- HERO VIDEO -->
+   <!-- HERO SECTION -->
     <section class="hero-video-section">
       <div class="hero-video-wrapper">
-        <video class="hero-background-video" id="heroVideo" autoplay muted loop playsinline preload="none" poster="./assets/images/banner-poster.webp">
-          متصفحك لا يدعم تشغيل الفيديو.
+
+        <!-- NEW: New Year banner overlay (sits above video, below text) -->
+        <div class="newyear-banner" id="newYearBanner" aria-hidden="true">
+  <!-- Desktop banner -->
+  <img class="banner-img-desktop"
+       src="../assets/images/new-year-banner.webp"
+       alt="Happy New Year"
+       width="1920" height="1080"
+       fetchpriority="high" decoding="async"
+       onerror="this.parentElement.style.display='none'">
+
+  <!-- Mobile banner (less width, fully visible) -->
+  <img class="banner-img-mobile"
+       src="../assets/images/mobile-new-year-banner.webp"
+       alt="Happy New Year"
+       width="800" height="800"
+       fetchpriority="high" decoding="async"
+       onerror="this.parentElement.style.display='none'">
+</div>
+
+        <video class="hero-background-video" id="heroVideo" autoplay muted loop playsinline preload="none" poster="assets/images/banner-poster.webp">
+          Your browser does not support the video tag.
         </video>
         <script>
           (function() {
             var video = document.getElementById('heroVideo');
-            if (!video) return;
+            var banner = document.getElementById('newYearBanner');
+            var wrapper = document.querySelector('.hero-video-wrapper');
+            if (!video || !wrapper) return;
 
             var isMobile = window.innerWidth <= 768;
-            if (isMobile) {
-              video.poster = './assets/images/mobile-banner-poster.webp';
-            }
+            if (isMobile) video.poster = 'assets/images/mobile-banner-poster.webp';
 
             var isBot = navigator.webdriver ||
               /bot|crawler|spider|slurp|lighthouse|pagespeed|gtmetrix|ptst|speed|semrush|ahrefs|inspect|headless|googlebot/i.test(navigator.userAgent);
             var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-            if (isBot || (conn && (conn.saveData || /2g/.test(conn.effectiveType)))) return;
+            var skipVideo = isBot || (conn && (conn.saveData || /2g/.test(conn.effectiveType)));
+
+            // ---- Timing: hold longer ----
+            var BANNER_HOLD_MS = 8000; // 8 seconds
+            var BANNER_FADE_MS = 1100; // must match CSS transition
+
+            // Switch text to dark while banner is visible
+            if (banner) wrapper.classList.add('banner-active');
+
+            function hideBannerAndPlay() {
+              if (banner) banner.classList.add('is-hidden');
+              // Switch text back to white as banner fades out
+              wrapper.classList.remove('banner-active');
+
+              setTimeout(function() {
+                if (banner) banner.remove();
+                if (!skipVideo) loadVideo();
+              }, BANNER_FADE_MS);
+            }
 
             function loadVideo() {
               if (video.dataset.loaded === '1') return;
               video.dataset.loaded = '1';
 
               var videoSrc = isMobile ?
-                './assets/videos/mobile-banner_compressed.mp4' :
-                './assets/videos/banner_compressed.mp4';
+                'assets/videos/mobile-banner_compressed.mp4' :
+                'assets/videos/banner_compressed.mp4';
               var source = document.createElement('source');
               source.src = videoSrc;
               source.type = 'video/mp4';
@@ -320,19 +358,41 @@ body.rtl .nav-lang-switch{order:2}
               if (p !== undefined) p.catch(function() {});
             }
 
-            var userEvents = ['scroll', 'mousemove', 'pointerdown', 'touchstart', 'keydown'];
-            function triggerVideoLoad() {
-              userEvents.forEach(function(e) { window.removeEventListener(e, triggerVideoLoad); });
-              loadVideo();
+            var bannerImg = banner ? banner.querySelector('img') : null;
+            if (bannerImg) {
+              bannerImg.addEventListener('error', function() {
+                if (banner) banner.style.display = 'none';
+                wrapper.classList.remove('banner-active');
+                if (!skipVideo) loadVideo();
+              }, {
+                once: true
+              });
             }
-            userEvents.forEach(function(e) {
-              window.addEventListener(e, triggerVideoLoad, { passive: true, once: true });
-            });
+
+            if (banner && bannerImg) {
+              setTimeout(hideBannerAndPlay, BANNER_HOLD_MS);
+            } else if (!skipVideo) {
+              wrapper.classList.remove('banner-active');
+              var userEvents = ['scroll', 'mousemove', 'pointerdown', 'touchstart', 'keydown'];
+
+              function triggerVideoLoad() {
+                userEvents.forEach(function(e) {
+                  window.removeEventListener(e, triggerVideoLoad);
+                });
+                loadVideo();
+              }
+              userEvents.forEach(function(e) {
+                window.addEventListener(e, triggerVideoLoad, {
+                  passive: true,
+                  once: true
+                });
+              });
+            }
           })();
         </script>
         <noscript>
-          <video class="hero-background-video" autoplay muted loop playsinline preload="none" poster="./assets/images/banner-poster.webp">
-            <source src="./assets/videos/banner_compressed.mp4" type="video/mp4">
+          <video class="hero-background-video" autoplay muted loop playsinline preload="none" poster="assets/images/banner-poster.webp">
+            <source src="assets/videos/banner_compressed.mp4" type="video/mp4">
           </video>
         </noscript>
         <div class="hero-video-overlay"></div>
